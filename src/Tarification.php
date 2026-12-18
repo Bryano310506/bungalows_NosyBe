@@ -65,4 +65,29 @@ final class Tarification
 
         return (int) round($prix, 0, PHP_ROUND_HALF_UP);
     }
+
+     public static function calculer(
+        int $prixBase,
+        string $arrivee,
+        string $depart
+    ): array {
+        $detail = [];
+        $sousTotal = 0;
+
+        $nuits = Dates::nuits($arrivee, $depart);
+
+        foreach ($nuits as $nuit) {
+            $prix = self::prixNuit($prixBase, $nuit);
+
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+        }
+
+        return [
+            'detail' => $detail,
+            'sous_total' => $sousTotal,
+            'nombre_nuits' => count($nuits)
+        ];
+    }
+
 }
