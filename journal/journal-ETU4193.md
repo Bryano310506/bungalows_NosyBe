@@ -15,12 +15,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure | Niveau | Tâche réalisée                | Hash du commit                             | Jeu d'essai vérifié | Remarque |
-| --- | ------------- | ------ | ----------------------------- | ------------------------------------------ | ------------------- | -------- |
-| 0   | 18/12 12:09   | 1      | fonction valider() (R1)       | `2f23df4929b45acd84520a0c6f3f55e9b76c72da` |                     |          |
-| 1   | 18/12 12:18   | 1      | fonction valider() (R3 et R4) | `ee7ca2f5cb741c615b7354ef39d08ac1a01a0087` |                     |          |
-| 2   |               |        |                               |                                            |                     |          |
-| 3   |               |        |                               |                                            |                     |          |
+| N°  | Date et heure | Niveau | Tâche réalisée                | Hash du commit                             | Jeu d'essai vérifié                   | Remarque |
+| --- | ------------- | ------ | ----------------------------- | ------------------------------------------ | ------------------------------------- | -------- |
+| 0   | 18/12 12:09   | 1      | fonction valider() (R1)       | `2f23df4929b45acd84520a0c6f3f55e9b76c72da` | Ylang 10 → 13 février 2027: refus     |          |
+| 1   | 18/12 12:18   | 1      | fonction valider() (R3 et R4) | `ee7ca2f5cb741c615b7354ef39d08ac1a01a0087` | Vanille 10 → 13 février 2027: accepte |          |
+| 1   | 18/12 12:30   | 1      | ajout de route dans l'index   | `41bec00eb6ca70d6e442a3a0c9c3d161c3e3b3cc` |                                       |          |
+| 2   |               |        |                               |                                            |                                       |          |
+| 3   |               |        |                               |                                            |                                       |          |
 
 ## Relectures croisées
 
