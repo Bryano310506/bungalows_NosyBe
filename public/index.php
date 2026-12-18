@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\ValidationDemande;
+use Bungalows\Tarification;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -61,7 +62,7 @@ Flight::route('POST /devis', function () {
     $db = Base::ouvrir();
 
     $requete = $db->prepare(
-        'SELECT capacite FROM bungalow WHERE id = :id'
+        'SELECT capacite, prix_base FROM bungalow WHERE id = :id'
     );
 
     $requete->execute([
@@ -84,6 +85,22 @@ Flight::route('POST /devis', function () {
             (int) $bungalow['capacite'],
             $jour
         );
+
+        if (empty($resultat['erreurs'])) {
+            
+            $tarif = Tarification::calculer(
+                (int) $bungalow['prix_base'],
+                $saisie['arrivee'],
+                $saisie['depart']
+            );
+
+            $resultat['detail'] = $tarif['detail'];
+
+            $resultat['lignes'] = [
+                ['Nombre de nuits', $tarif['nombre_nuits'] . ' nuits'],
+                ['Sous-total hébergement', $tarif['sous_total']]
+            ];
+        }
 
         if (empty($resultat['erreurs'])) {
             $disponible = Disponibilite::verificationDisponibilite(
