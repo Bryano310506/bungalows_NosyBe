@@ -178,6 +178,7 @@ Flight::route('POST /devis', function () {
     ]);
 });
 
+<<<<<<< HEAD
 Flight::route('POST /annuler/@id', function ($id) {
 
     $db = Base::ouvrir();
@@ -207,11 +208,10 @@ Flight::route('POST /annuler/@id', function ($id) {
             'message' => [
                 'type' => 'erreur',
                 'texte' => "Réservation introuvable."
-            ]
-        ]);
-        return;
-    }
-
+            ]);
+            return;
+=======
+<<<<<<< HEAD
     if ($reservation['statut'] !== 'CONFIRMEE') {
         page([
             'jour' => $jour,
@@ -219,10 +219,20 @@ Flight::route('POST /annuler/@id', function ($id) {
                 'type' => 'erreur',
                 'texte' => "Cette réservation est déjà annulée."
             ]
+=======
+    $resultat = ValidationDemande::valider($saisie, (int) $bungalow['capacite'], $jour);
+    if (!empty($resultat['erreurs'])) {
+        page([
+            'saisie'   => $saisie,
+            'jour'     => $jour,
+            'resultat' => $resultat,
+            'message'  => ['type' => 'erreur', 'texte' => 'La demande contient des erreurs.'],
+>>>>>>> a8a94f6 (Ajout route /reserver avec revalidation et calcul de devis en transaction)
         ]);
         return;
     }
 
+<<<<<<< HEAD
     if ($jour >= $reservation['depart']) {
         page([
             'jour' => $jour,
@@ -280,4 +290,131 @@ Flight::route('POST /annuler/@id', function ($id) {
         ]
     ]);
 });
+=======
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    $db = Base::ouvrir();
+
+    $idBungalow = (int) ($saisie['id_bungalow'] ?? 0);
+    $nomClient  = trim((string) ($saisie['nom_client'] ?? ''));
+    $email      = trim((string) ($saisie['email'] ?? ''));
+    $arrivee    = (string) ($saisie['arrivee'] ?? '');
+    $depart     = (string) ($saisie['depart'] ?? '');
+    $adultes    = (int) ($saisie['adultes'] ?? 0);
+    $enfants    = (int) ($saisie['enfants'] ?? 0);
+
+    $stmtBungalow = $db->prepare(
+        'SELECT capacite, prix_base FROM bungalow WHERE id = :id'
+    );
+    $stmtBungalow->execute(['id' => $idBungalow]);
+    $bungalow = $stmtBungalow->fetch();
+
+    if (!$bungalow) {
+        page([
+            'saisie'   => $saisie,
+            'jour'     => $jour,
+            'resultat' => ['erreurs' => ["Le bungalow sélectionné n'existe pas."]],
+            'message'  => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+>>>>>>> a8a94f6 (Ajout route /reserver avec revalidation et calcul de devis en transaction)
+        ]);
+        return;
+    }
+
+    try {
+        $db->exec('BEGIN IMMEDIATE');
+
+        $disponible = Disponibilite::verificationDisponibilite(
+            $idBungalow,
+            $arrivee,
+            $depart
+        );
+
+        if (!$disponible) {
+            $db->exec('ROLLBACK');
+            return;
+        }
+
+        $tarif = Tarification::calculer(
+            (int) $bungalow['prix_base'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+
+        $nbNuits = $tarif['nombre_nuits'];
+        $sousTotal = $tarif['sous_total'];
+        $nuits = array_column($tarif['detail'], 0);
+        $minimumNuits = Tarification::minimumNuits($nuits);
+        if ($nbNuits < $minimumNuits) {
+            $db->exec('ROLLBACK');
+            page([
+                'saisie'   => $saisie,
+                'jour'     => $jour,
+                'resultat' => [
+                    'erreurs' => ["Séjour minimal de {$minimumNuits} nuits requis pour cette période."],
+                ],
+                'message'  => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+            ]);
+            return;
+        }
+
+        $aHauteSaison = false;
+        foreach ($nuits as $nuit) {
+            if (Tarification::estHauteSaison($nuit)) {
+                $aHauteSaison = true;
+                break;
+            }
+        }
+
+        $tauxLongueDuree = RegleTarif::remiseLongueDuree($nbNuits);
+        $tauxFidelite = RegleTarif::remiseFidelite(
+            $saisie['email'],
+            $jour,
+            $aHauteSaison,
+            $db
+        );
+        $remise = RegleTarif::remiseFinale($sousTotal, $tauxLongueDuree, $tauxFidelite);
+
+        $net = $sousTotal - $remise['montant'];
+        $taxe = RegleTarif::taxeSejour($saisie['adultes'], $nbNuits);
+        $total = $net + $taxe;
+        $acompte = RegleTarif::acompte($net, $saisie['arrivee'], $jour);
+
+        $stmt = $db->prepare(
+            'INSERT INTO reservation (
+                id_bungalow, nom_client, email, arrivee, depart,
+                adultes, enfants, net, taxe, verse, statut, cree_le
+            ) VALUES (
+                :id_bungalow, :nom_client, :email, :arrivee, :depart,
+                :adultes, :enfants, :net, :taxe, :verse, \'CONFIRMEE\', :cree_le
+            )'
+        );
+        $stmt->execute([
+            'id_bungalow' => $idBungalow,
+            'nom_client'  => $nomClient,
+            'email'       => $email,
+            'arrivee'     => $arrivee,
+            'depart'      => $depart,
+            'adultes'     => $adultes,
+            'enfants'     => $enfants,
+            'net'         => $net,
+            'taxe'        => $taxe,
+            'verse'       => $acompte,
+            'cree_le'     => $jour,
+        ]);
+
+        $db->exec('COMMIT');
+
+          $db->exec('COMMIT');
+
+        Flight::redirect('/');
+        return;
+
+    } catch (Throwable $e) {
+        $db->exec('ROLLBACK');
+    }
+});
+
+>>>>>>> a8a94f6 (Ajout route /reserver avec revalidation et calcul de devis en transaction)
 Flight::start();
