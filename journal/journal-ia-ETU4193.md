@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** MANOVOSOA Nekena Brunella
+**Numéro étudiant :** ETU4193
+**Binôme avec :** HARITIANA Bryano Yvan (ETU4115)
 
 ## Règle
 
