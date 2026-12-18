@@ -77,6 +77,12 @@ final class RegleTarif
         ];
     }
 
+    public static function taxeSejour(int $adultes, int $nbNuits): int
+    {
+        $nuitsTaxables = min(max(0, $nbNuits), 7);
+        return 2000 * max(0, $adultes) * $nuitsTaxables;
+    }
+
 }
 
 ?>
