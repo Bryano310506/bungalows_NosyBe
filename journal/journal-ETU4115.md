@@ -21,9 +21,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1   | 18/12 12:15   | 1      | Integration du disponibilite                                        | `e25ad4c`      |                                                                    |          |
 | 2   | 18/12 14:00   | 2      | Fonction qui retourne le taux de remise en fonction nombre de nuit  | `14d26a7`      |                                                                    |          |
 | 3   | 18/12 14:15   | 2      | Fonction qui retourne le taux remise en fonction du fidelite        | `582125c`      |                                                                    |          |
-| 3   | 18/12 14:30   | 2      | Fonction qui retourne le montant d un devis                         | `e2e3754`      |                                                                    |          |
-| 3   | 18/12 14:40   | 2      | Fonction qui retourne le taux d un sejour                           | `f316ff1`      |                                                                    |          |
-| 3   | 18/12 14:45   | 2      | Fonction qui calcule l acompte a payer en ligne avec arrondissement | `9113d14`      |                                                                    |          |
+| 4   | 18/12 14:30   | 2      | Fonction qui retourne le montant d un devis                         | `e2e3754`      |                                                                    |          |
+| 5   | 18/12 14:40   | 2      | Fonction qui retourne le taux d un sejour                           | `f316ff1`      |                                                                    |          |
+| 6   | 18/12 14:45   | 2      | Fonction qui calcule l acompte a payer en ligne avec arrondissement | `9113d14`      |                                                                    |          |
+| 7   | 18/12 15:45   | 2      | Fonction qui calcule taux en fonction nombre de nuit                | `14d26a7`      |                                                                    |          |
+| 8   | 18/12 16:00   | 2      |                                                                     | `582125c`      |                                                                    |          |
 
 ## Relectures croisées
 
@@ -40,6 +42,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7      | `4291dac` |                          | `48e5918`           |
 | 8      | `48e5918` |                          | `efd4e0f`           |
 | 9      | `efd4e0f` |                          |                     |
+| 10     | `a5eca2b` |                          | `9462b61`           |
+| 11     | `9462b61` |                          |                     |
+| 12     | `e4b61a3` |                          | `e4b61a3`           |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -47,4 +52,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | ------ | ------------- | --------- |
 | 1      | `niveau-1`    | `8fbb35d` |
 | 2      | `niveau-2`    | `9bb0d26` |
-| 3      | `niveau-3`    |           |
+| 3      | `niveau-3`    | `46cde60` |
