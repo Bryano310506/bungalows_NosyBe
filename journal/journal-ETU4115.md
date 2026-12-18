@@ -15,12 +15,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure | Niveau | Tâche réalisée                   | Hash du commit | Jeu d'essai vérifié                                                | Remarque |
-| --- | ------------- | ------ | -------------------------------- | -------------- | ------------------------------------------------------------------ | -------- |
-| 0   | 18/12 12:15   | 1      | Disponibilite d'un bungalow (R2) | `812526a`      | Vanille 2027-02-08 → 2027-02-15 : chevauchemant si B est CONFIRMEE |          |
-| 1   | 18/12 12:15   | 1      | Integration du disponibilite     | `e25ad4c`      |                                                                    |          |
-| 2   |               |        |                                  |                |                                                                    |          |
-| 3   |               |        |                                  |                |                                                                    |          |
+| N°  | Date et heure | Niveau | Tâche réalisée                                                      | Hash du commit | Jeu d'essai vérifié                                                | Remarque |
+| --- | ------------- | ------ | ------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------ | -------- |
+| 0   | 18/12 12:15   | 1      | Disponibilite d'un bungalow (R2)                                    | `812526a`      | Vanille 2027-02-08 → 2027-02-15 : chevauchemant si B est CONFIRMEE |          |
+| 1   | 18/12 12:15   | 1      | Integration du disponibilite                                        | `e25ad4c`      |                                                                    |          |
+| 2   | 18/12 14:00   | 2      | Fonction qui retourne le taux de remise en fonction nombre de nuit  | `14d26a7`      |                                                                    |          |
+| 3   | 18/12 14:15   | 2      | Fonction qui retourne le taux remise en fonction du fidelite        | `582125c`      |                                                                    |          |
+| 3   | 18/12 14:30   | 2      | Fonction qui retourne le montant d un devis                         | `e2e3754`      |                                                                    |          |
+| 3   | 18/12 14:40   | 2      | Fonction qui retourne le taux d un sejour                           | `f316ff1`      |                                                                    |          |
+| 3   | 18/12 14:45   | 2      | Fonction qui calcule l acompte a payer en ligne avec arrondissement | `9113d14`      |                                                                    |          |
 
 ## Relectures croisées
 
