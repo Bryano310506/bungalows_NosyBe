@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\ValidationDemande;
 use Bungalows\Tarification;
+use Bungalows\RegleTarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -94,11 +95,41 @@ Flight::route('POST /devis', function () {
                 $saisie['depart']
             );
 
+            $nbNuits = $tarif['nombre_nuits'];
+            $sousTotal = $tarif['sous_total'];
+            $nuits = array_column($tarif['detail'], 0);
+
+            $aHauteSaison = false;
+            foreach ($nuits as $nuit) {
+                if (Tarification::estHauteSaison($nuit)) {
+                    $aHauteSaison = true;
+                    break;
+                }
+            }
+
+            $tauxLongueDuree = RegleTarif::remiseLongueDuree($nbNuits);
+            $tauxFidelite = RegleTarif::remiseFidelite(
+                $saisie['email'],
+                $jour,
+                $aHauteSaison
+            );
+            $remise = RegleTarif::remiseFinale($sousTotal, $tauxLongueDuree, $tauxFidelite);
+
+            $net = $sousTotal - $remise['montant'];
+            $taxe = RegleTarif::taxeSejour($saisie['adultes'], $nbNuits);
+            $total = $net + $taxe;
+            $acompte = RegleTarif::acompte($net, $saisie['arrivee'], $jour);
+
             $resultat['detail'] = $tarif['detail'];
 
             $resultat['lignes'] = [
-                ['Nombre de nuits', $tarif['nombre_nuits'] . ' nuits'],
-                ['Sous-total hébergement', $tarif['sous_total']]
+                ['Nombre de nuits', $nbNuits . ' nuits'],
+                ['Sous-total hébergement', $sousTotal],
+                ['Remise', $remise['type'] . ' (' . $remise['taux'] . ' %) : ' . $remise['montant']],
+                ['Net', $net],
+                ['Taxe de séjour', $taxe],
+                ['Total', $total],
+                ['Acompte', $acompte],
             ];
         }
 
