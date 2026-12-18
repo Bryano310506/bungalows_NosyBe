@@ -100,6 +100,11 @@ Flight::route('POST /devis', function () {
             $nbNuits = $tarif['nombre_nuits'];
             $sousTotal = $tarif['sous_total'];
             $nuits = array_column($tarif['detail'], 0);
+            $minimumNuits = Tarification::minimumNuits($nuits);
+
+            if ($nbNuits < $minimumNuits) {
+                $resultat['erreurs'][] = "Séjour minimal de {$minimumNuits} nuits requis pour cette période.";
+            }
 
             $aHauteSaison = false;
             foreach ($nuits as $nuit) {
@@ -113,7 +118,8 @@ Flight::route('POST /devis', function () {
             $tauxFidelite = RegleTarif::remiseFidelite(
                 $saisie['email'],
                 $jour,
-                $aHauteSaison
+                $aHauteSaison,
+                $db
             );
             $remise = RegleTarif::remiseFinale($sousTotal, $tauxLongueDuree, $tauxFidelite);
 
