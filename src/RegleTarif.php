@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class RegleTarif
 {
     public static function remiseLongueDuree(int $nbNuits): int
@@ -20,6 +22,7 @@ final class RegleTarif
         string $email,
         string $jour,
         bool $aHauteSaison,
+        PDO $db
     ): int {
         if ($aHauteSaison) {
             return 0;
