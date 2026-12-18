@@ -131,6 +131,7 @@ Flight::route('POST /devis', function () {
                 ['Total', $total],
                 ['Acompte', $acompte],
             ];
+            $resultat['reservable'] = empty($resultat['erreurs']);
         }
 
         if (empty($resultat['erreurs'])) {
