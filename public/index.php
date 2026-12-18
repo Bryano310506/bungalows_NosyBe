@@ -89,8 +89,7 @@ Flight::route('POST /devis', function () {
             $disponible = Disponibilite::verificationDisponibilite(
                 $saisie['id_bungalow'],
                 $saisie['arrivee'],
-                $saisie['depart'],
-                null
+                $saisie['depart']
             );
 
             if (!$disponible) {
