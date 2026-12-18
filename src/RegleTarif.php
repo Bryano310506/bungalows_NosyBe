@@ -55,6 +55,28 @@ final class RegleTarif
         return 0;
     }
 
+    public static function remiseFinale(
+        int $sousTotal,
+        int $tauxLongueDuree,
+        int $tauxFidelite
+    ): array {
+        if ($tauxLongueDuree >= $tauxFidelite) {
+            $taux = $tauxLongueDuree;
+            $type = $taux > 0 ? 'longue_duree' : 'aucune';
+        } else {
+            $taux = $tauxFidelite;
+            $type = 'fidelite';
+        }
+
+        $montant = (int) round(($sousTotal * $taux) / 100, 0, PHP_ROUND_HALF_UP);
+
+        return [
+            'type'    => $type,
+            'taux'    => $taux,
+            'montant' => $montant,
+        ];
+    }
+
 }
 
 ?>
