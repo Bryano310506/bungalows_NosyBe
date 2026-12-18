@@ -26,9 +26,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4   | 18/12 14:33   | 2      | ajout de fonction minimumNuits()                    | `4291dac`      |                                                |          |
 | 4   | 18/12 14:36   | 2      | correction validationDemande                        | `48e5918`      | Vanille,8 → 15 février 2027, inconnu:1 332 000 |          |
 | 4   | 18/12 14:42   | 2      | correction requete dans index.php                   | `efd4e0f`      | Vanille, 4 → 7 février 2027, inconnu: 612000   |          |
-| 4   | 18/12         | 3      |                                                     |                |                                                |          |
-| 4   | 18/12         | 3      |                                                     |                |                                                |          |
-| 4   | 18/12         | 3      |                                                     |                |                                                |          |
+| 4   | 18/12 15:46   | 3      | ajout de fonction pourcentagePenalite()             | `a5eca2b`      |                                                |          |
+| 4   | 18/12 15:50   | 3      | ajout fonction calculer()                           | `9462b61`      |                                                |          |
+| 4   | 18/12 15:55   | 3      | ajout des routes dans index.php                     | `e4b61a3`      |                                                |          |
 
 
 ## Relectures croisées
@@ -48,8 +48,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash       |
-| ------ | ------------- | ---------- |
-| 1      | `niveau-1`    | `8fbb35d`  |
+| Niveau | Étiquette Git | Hash      |
+| ------ | ------------- | --------- |
+| 1      | `niveau-1`    | `8fbb35d` |
 | 2      | `niveau-2`    | `9bb0d26` |
-| 3      | `niveau-3`    |            |
+| 3      | `niveau-3`    |           |
