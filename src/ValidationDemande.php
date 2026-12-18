@@ -52,6 +52,17 @@ final class ValidationDemande
                 if ($nuits > 30) {
                     $erreurs[] = "Un séjour ne peut pas dépasser 30 nuits.";
                 }
+
+                $listeNuits = Dates::nuits(
+                    $demande['arrivee'],
+                    $demande['depart']
+                );
+
+                $minimum = Tarification::minimumNuits($listeNuits);
+
+                if ($nuits < $minimum) {
+                    $erreurs[] = "La durée minimale pour cette période est de $minimum nuits.";
+                }
             }
         }
 

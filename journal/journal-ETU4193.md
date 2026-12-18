@@ -15,13 +15,21 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure | Niveau | Tâche réalisée                | Hash du commit | Jeu d'essai vérifié                   | Remarque |
-| --- | ------------- | ------ | ----------------------------- | -------------- | ------------------------------------- | -------- |
-| 0   | 18/12 12:09   | 1      | fonction valider() (R1)       | `2f23df4`      | Ylang 10 → 13 février 2027: refus     |          |
-| 1   | 18/12 12:18   | 1      | fonction valider() (R3 et R4) | `ee7ca2f`      | Vanille 10 → 13 février 2027: accepte |          |
-| 2   | 18/12 12:30   | 1      | ajout de route dans l'index   | `41bec00`      |                                       |          |
-| 3   |               |        |                               |                |                                       |          |
-| 4   |               |        |                               |                |                                       |          |
+| N°  | Date et heure | Niveau | Tâche réalisée                                      | Hash du commit | Jeu d'essai vérifié                            | Remarque |
+| --- | ------------- | ------ | --------------------------------------------------- | -------------- | ---------------------------------------------- | -------- |
+| 0   | 18/12 12:09   | 1      | fonction valider() (R1)                             | `2f23df4`      | Ylang 10 → 13 février 2027: refus              |          |
+| 1   | 18/12 12:18   | 1      | fonction valider() (R3 et R4)                       | `ee7ca2f`      | Vanille 10 → 13 février 2027: accepte          |          |
+| 2   | 18/12 12:30   | 1      | ajout de route dans l'index                         | `41bec00`      |                                                |          |
+| 3   | 18/12 14:20   | 2      | ajout de fonction estHauteSaison()                  | `84bd3c5`      |                                                |          |
+| 5   | 18/12 14:27   | 2      | ajout de fonction pourcentageSaison() et prixNuit() | `bcbcd43`      |                                                |          |
+| 4   | 18/12 14:29   | 2      | ajout de fonction calculer()                        | `e5a27ad`      |                                                |          |
+| 4   | 18/12 14:33   | 2      | ajout de fonction minimumNuits()                    | `4291dac`      |                                                |          |
+| 4   | 18/12 14:36   | 2      | correction validationDemande                        | `48e5918`      | Vanille,8 → 15 février 2027, inconnu:1 332 000 |          |
+| 4   | 18/12 14:42   | 2      | correction requete dans index.php                   | `efd4e0f`      | Vanille, 4 → 7 février 2027, inconnu: 612000   |          |
+| 4   | 18/12         | 3      |                                                     |                |                                                |          |
+| 4   | 18/12         | 3      |                                                     |                |                                                |          |
+| 4   | 18/12         | 3      |                                                     |                |                                                |          |
+
 
 ## Relectures croisées
 
@@ -29,7 +37,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 | ------ | --------- | ------------------------ | ------------------- |
-| 1      |           |                          |                     |
+| 1      | `e25ad4c` |                          |                     |
 | 2      |           |                          |                     |
 | 3      |           |                          |                     |
 
