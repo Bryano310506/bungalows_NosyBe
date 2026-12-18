@@ -83,6 +83,24 @@ final class RegleTarif
         return 2000 * max(0, $adultes) * $nuitsTaxables;
     }
 
+    public static function acompte(int $net, string $arrivee, string $jour): int
+    {
+        $dateArrivee = Dates::lire($arrivee);
+        $dateJour = Dates::lire($jour);
+
+        if ($dateArrivee === null || $dateJour === null) {
+            return $net;
+        }
+
+        $joursAvantArrivee = (int) $dateJour->diff($dateArrivee)->format('%r%a');
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        $arrondiMillier = (int) (ceil(($net * 0.30) / 1000) * 1000);
+        return min($arrondiMillier, $net);
+    }
+
 }
 
 ?>
