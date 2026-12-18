@@ -90,4 +90,37 @@ final class Tarification
         ];
     }
 
+        public static function minimumNuits(array $nuits): int
+    {
+        $hauteSaison = false;
+        $periodeNoel = false;
+
+        foreach ($nuits as $nuit) {
+            $date = Dates::lire($nuit);
+
+            if ($date === null) {
+                continue;
+            }
+
+            $jourAnnee = $date->format('m-d');
+
+            if (self::estHauteSaison($nuit)) {
+                $hauteSaison = true;
+            }
+
+            if ($jourAnnee >= '12-24' || $jourAnnee <= '01-01') {
+                $periodeNoel = true;
+            }
+        }
+
+        if ($periodeNoel) {
+            return 5;
+        }
+
+        if ($hauteSaison) {
+            return 3;
+        }
+
+        return 1;
+    }
 }
