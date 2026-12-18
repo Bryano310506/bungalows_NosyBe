@@ -16,6 +16,45 @@ final class RegleTarif
         return 0;
     }
 
+    public static function remiseFidelite(
+        string $email,
+        string $jour,
+        bool $aHauteSaison,
+    ): int {
+        if ($aHauteSaison) {
+            return 0;
+        }
+
+        $emailNormalise = mb_strtolower(trim($email));
+        if ($emailNormalise === '') {
+            return 0;
+        }
+
+        $db = Base::ouvrir();
+
+        $requete = $db->prepare(
+            'SELECT COUNT(*)
+             FROM reservation
+             WHERE statut = \'CONFIRMEE\'
+               AND depart <= :jour
+               AND LOWER(TRIM(email)) = :email'
+        );
+        $requete->execute([
+            'jour'  => $jour,
+            'email' => $emailNormalise,
+        ]);
+
+        $sejoursTermines = (int) $requete->fetchColumn();
+
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+        if ($sejoursTermines >= 2) {
+            return 5;
+        }
+        return 0;
+    }
+
 }
 
 ?>
