@@ -16,20 +16,66 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+# Journal d'usage de l'IA individuel
+
+**Nom et prénom :** MANOVOSOA Nekena Brunella  
+**Numéro étudiant :** ETU004193  
+**Binôme avec :** HARITIANA Bryano Yvan (ETU004115)
+
+## Journal
+
+# Journal d'usage de l'IA individuel
+
+**Nom et prénom :** MANOVOSOA Nekena Brunella  
+**Numéro étudiant :** ETU004193  
+**Binôme avec :** HARITIANA Bryano Yvan (ETU004115)
+
+## Journal
+
+# Journal d'usage de l'IA individuel
+
+**Nom et prénom :** MANOVOSOA Nekena Brunella  
+**Numéro étudiant :** ETU004193  
+**Binôme avec :** HARITIANA Bryano Yvan (ETU004115)
+
+## Journal
+
+| N° | Date et heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 18/12 12:09–12:30 | ChatGPT | Implémenter la validation des demandes (R1, R3, R4) et son intégration dans FlightPHP. | Modifiée | Adaptation de `ValidationDemande.php` et ajout de la route dans `index.php`. | Ylang 10–13 février : refus ; Vanille 10–13 février : accepté. | `2f23df4`, `ee7ca2f`, `41bec00` |
+| 2 | 18/12 14:20–14:33 | ChatGPT | Implémenter les calculs de saison, de prix par nuit et de durée minimale (R5 à R7). | Modifiée | Création des fonctions dans `Tarification.php` et correction des règles de séjour minimum. | 180 000 Ar en semaine, 216 000 Ar le vendredi et samedi, 324 000 Ar en haute saison le vendredi. | `84bd3c5`, `bcbcd43`, `e5a27ad`, `4291dac` |
+| 3 | 18/12 14:36–14:42 | ChatGPT | Corriger la validation et l'intégration du calcul tarifaire. | Modifiée | Correction de `ValidationDemande.php` et de la requête dans `index.php`. | Vanille 8–15 février : 1 332 000 Ar ; Vanille 4–7 février : 612 000 Ar. | `48e5918`, `efd4e0f` |
+| 4 | 18/12 15:46–15:50 | ChatGPT | Implémenter le calcul des pénalités, remboursements et restes dus (R13, R14). | Gardée, puis adaptée | Création des fonctions `pourcentagePenalite()` et `calculer()` dans `Annulation.php`. | Tests Rakoto et Vanille : 7 cas vérifiés. | `a5eca2b`, `9462b61` |
+| 5 | 18/12 15:55 | ChatGPT | Intégrer l'annulation dans les routes FlightPHP. | Modifiée | Ajout de la route `POST /annuler/@id` dans `index.php`. | Vérification de la syntaxe avec `php -l`. | `e4b61a3` |
 
-## Bilan personnel (trois à cinq lignes)
+## Bilan personnel
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Au niveau 1, j'ai appris à valider les informations d'une demande de réservation, notamment les dates, la durée du séjour et la capacité du bungalow.
+2. Au niveau 2, j'ai compris comment calculer les tarifs selon les saisons et les jours de week-end, ainsi que comment déterminer la durée minimale d'un séjour.
+3. Au niveau 3, j'ai appris à calculer les pénalités d'annulation, les remboursements et les restes dus selon le délai avant l'arrivée.
+4. J'ai compris l'importance de tester les limites exactes des règles métier, car un seul jour peut modifier le résultat d'un calcul.
+5. J'ai également appris à intégrer les fonctionnalités dans les routes FlightPHP et à vérifier les résultats avec des jeux d'essai.
+6. L'utilisation de l'IA m'a aidée à comprendre les règles et à corriger certains problèmes, mais j'ai dû vérifier et adapter les propositions selon les exigences du projet.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal présente les usages de l'IA qui ont influencé mon travail.
+- [x] J'ai vérifié les fonctionnalités avec les jeux d'essai disponibles.
+- [x] Je peux expliquer les classes et les fonctions réalisées.
+- [x] Les hashes indiqués correspondent aux commits de mon travail.
+
+## Bilan personnel
+
+1. J'ai appris à séparer les règles métier dans différentes classes afin de rendre le code plus organisé et plus facile à tester.
+2. J'ai compris que les périodes de haute saison et les majorations du week-end doivent être prises en compte dans le calcul du prix de chaque nuit.
+3. J'ai appris à calculer une pénalité d'annulation en fonction du nombre de jours avant l'arrivée, tout en distinguant la saison normale de la haute saison.
+4. J'ai compris l'importance de tester les seuils exacts, car une différence d'un jour peut modifier le pourcentage de pénalité.
+5. J'ai appris à intégrer une règle métier dans une route FlightPHP et à mettre à jour les informations d'une réservation dans SQLite.
+6. J'ai compris que les réponses de l'IA doivent être vérifiées avec les exigences et les jeux d'essai du projet. Un résultat de test attendu peut lui-même être incorrect.
+
+## Déclaration
+
+- [x] Ce journal présente les usages de l'IA qui ont influencé mon travail sur les tâches de la Personne A.
+- [x] J'ai vérifié les calculs avec les jeux d'essai du projet.
+- [x] Je peux expliquer le fonctionnement des classes réalisées et les règles métier associées.
+- [x] J'ai renseigné les heures et les hashes réels des commits correspondants.
