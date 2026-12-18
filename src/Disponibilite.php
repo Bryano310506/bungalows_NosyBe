@@ -5,35 +5,48 @@ namespace Bungalows;
 
 final class Disponibilite
 {
-    public static function verificationDisponibilite(array $reservations, array $fermetures, string $arriveeClient, string $departClient): bool
-    {
-        foreach ($reservations as $reservation) {
-            if ($reservation['statut'] !== 'CONFIRMEE') {
-                continue;
-            }
-
-            $memeArrivee = Dates::lire($reservation['arrivee']) === Dates::lire($arriveeClient);
-            $chevauchementGeneral = Dates::lire($reservation['arrivee']) < Dates::lire($departClient)
-                && Dates::lire($reservation['depart']) > Dates::lire($arriveeClient);
-
-            if ($memeArrivee || $chevauchementGeneral) {
-                return false;
-            }
+    public static function verificationDisponibilite(
+        int $idBungalow,
+        string $arriveeClient,
+        string $departClient,
+        ?int $ignorerReservationId = null,
+    ): bool {
+        if (Dates::lire($arriveeClient) === null || Dates::lire($departClient) === null) {
+            return false;
+        }
+        if ($departClient <= $arriveeClient) {
+            return false;
         }
 
-        foreach ($fermetures as $fermeture) {
-            $debutFerm = Dates::lire($fermeture['debut']);
-            $finFerm = Dates::lire($fermeture['fin']);
-            if ($debutFerm === null || $finFerm === null) {
-                continue;
-            }
+        $db = Base::ouvrir();
 
-            if ($debutFerm < Dates::lire($departClient) && $finFerm > Dates::lire($arriveeClient)) {
-                return false;
-            }
-        }
+        $requete = $db->prepare(
+            'SELECT
+                (
+                    SELECT COUNT(*)
+                    FROM reservation
+                    WHERE id_bungalow = :id_bungalow
+                      AND statut = \'CONFIRMEE\'
+                      AND arrivee < :depart
+                      AND depart > :arrivee
+                      AND (:ignorer_id IS NULL OR id <> :ignorer_id)
+                ) + (
+                    SELECT COUNT(*)
+                    FROM fermeture
+                    WHERE id_bungalow = :id_bungalow
+                      AND debut < :depart
+                      AND fin > :arrivee
+                ) AS nb_conflits'
+        );
 
-        return true;
+        $requete->execute([
+            'id_bungalow' => $idBungalow,
+            'arrivee'     => $arriveeClient,
+            'depart'      => $departClient,
+            'ignorer_id'  => $ignorerReservationId,
+        ]);
+
+        return (int) $requete->fetchColumn() === 0;
     }
 
 }
